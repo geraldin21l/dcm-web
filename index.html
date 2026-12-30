@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DCM Design &amp; Construction</title>
+<meta name="claude:search" content="Web de DCM Design & Construction, firma de arquitectura y diseño. Permite explorar un corte arquitectónico por capas, ver sectores, servicios, equipo y DCM Evolutivo, y preparar una consulta por WhatsApp. Estilo ciruela, piedra y latón.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e4ded5;--ink:#2a1a2e;--deep:#2a1a2e;--on:#efe9e0;--gold:#d2a64a;--green:#31524a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c121f;--ink:#efe9e0;--deep:#321f37}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c121f;--ink:#efe9e0;--deep:#321f37}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(2.8rem,7.5vw,6.5rem)}h2{font-size:clamp(2rem,4.5vw,3.6rem);margin-bottom:1.5rem}h3{font-size:1.5rem;margin-bottom:.4rem}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--deep);color:var(--on);display:flex;flex-wrap:wrap;gap:.3rem 2rem;justify-content:space-between;padding:.9rem 5vw}
+header b{font-family:Gloock,serif;font-weight:400;font-size:1.15rem}
+nav{display:flex;gap:1.2rem;overflow-x:auto;white-space:nowrap;max-width:100%}nav a{text-decoration:none}nav a:hover{color:var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:12}
+section{padding:6rem 5vw}
+.dark{background:var(--deep);color:var(--on)}
+.green{background:var(--green);color:#efe9e0}
+.hero{padding-top:4rem;padding-bottom:3rem}
+.hero h1{max-width:13ch}
+.layers{display:flex;flex-wrap:wrap;gap:.6rem;margin:2rem 0 1rem}
+button,.btn{font:600 1rem Figtree,sans-serif;padding:.7rem 1.4rem;border:1px solid currentColor;background:none;color:inherit;border-radius:40px;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.btn{background:var(--gold);border-color:var(--gold);color:#2a1a2e}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{width:100%;height:auto;display:block}
+.l{opacity:0;transition:opacity .5s}.l.on{opacity:1}
+#note{min-height:3.2em;max-width:60ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:3rem}
+p{max-width:65ch}p+p{margin-top:1rem}
+.work{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+.work div{min-height:220px;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;background:var(--deep);color:var(--on)}
+.work div:first-child{grid-row:span 2;min-height:460px;background:var(--green)}
+details{border-top:1px solid;padding:1.1rem 0}
+summary{cursor:pointer;font:400 clamp(1.5rem,3.5vw,2.6rem) Gloock,serif}
+summary:hover{color:var(--gold)}
+details p{margin-top:.6rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2rem}
+.cols>*{border-top:3px solid var(--gold);padding-top:1rem}
+input,textarea,select{width:100%;font:inherit;padding:.8rem;margin-bottom:.8rem;border:1px solid var(--ink);background:transparent;color:inherit}
+select option{color:#000}
+footer{padding:2rem 5vw;font-size:.9rem}
+@media(max-width:700px){.work{grid-template-columns:1fr}.work div:first-child{min-height:300px}section{padding-top:4rem;padding-bottom:4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.l{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<b>DCM Design &amp; Construction</b>
+<nav><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#evolutivo">DCM Evolutivo</a><a href="#blog">Blog</a><a href="#contacto">Contacto</a></nav>
+</header>
+<main>
+<section class="dark hero" id="inicio">
+<h1>Diseño que integra entorno, uso y ejecución</h1>
+<div class="layers" role="group" aria-label="Capas del dibujo">
+<button data-l="e" aria-pressed="true">Entorno</button><button data-l="u" aria-pressed="false">Uso</button><button data-l="x" aria-pressed="false">Ejecución</button>
+</div>
+<p id="note" aria-live="polite"></p>
+<svg viewBox="0 0 1000 380" role="img" aria-label="Corte esquemático de una vivienda con capas de entorno, uso y ejecución">
+<g fill="none" stroke="#efe9e0" stroke-width="3"><path d="M20 340H980"/><path d="M220 340V130L520 90V340M520 180H800V340M220 235H520"/></g>
+<g class="l on" id="l-e" fill="none" stroke="#d2a64a" stroke-width="3"><circle cx="890" cy="70" r="34" fill="#d2a64a"/><path d="M850 90L540 240M865 115L660 300M840 65L530 110" stroke-dasharray="10 8"/><path d="M40 200q50-25 100 0t100 0t90 0M40 280q50-25 100 0t100 0" stroke="#8fc0b0"/><path d="M900 340v-70"/><circle cx="900" cy="240" r="38" stroke="#8fc0b0"/></g>
+<g class="l" id="l-u" fill="none" stroke="#e8a6b8" stroke-width="4"><circle cx="300" cy="265" r="12"/><path d="M300 278v34l-14 28M300 312l14 28M350 305h100v35M350 305v35M580 300h140M600 300v40M700 300v40M260 205h120v30"/><circle cx="760" cy="262" r="12"/><path d="M760 275v37l-12 28M760 312l12 28"/><path d="M300 322C420 250 560 370 740 320" stroke-dasharray="4 9"/></g>
+<g class="l" id="l-x" fill="none" stroke="#d2a64a" stroke-width="2"><path d="M220 365H800M220 355v20M520 355v20M800 355v20M180 130V340M170 130h20M170 235h20M170 340h20"/><path d="M370 70V340M660 160V340" stroke-dasharray="18 6 3 6"/><path d="M208 340h24v18h-24zM508 340h24v18h-24zM788 340h24v18h-24z" fill="#d2a64a"/></g>
+</svg>
+</section>
+
+<section id="nosotros" class="two">
+<h2>Cada proyecto, asumido como propio</h2>
+<div><p>DCM nace de Del Castillo Mendieta, los apellidos familiares que dieron origen a la firma. De ahí viene nuestra forma de trabajar: involucrarnos y entender qué está en juego para ti.</p>
+<p>Concebimos la arquitectura como un sistema. Usuario, lugar, clima, criterios técnicos, viabilidad y obra se estudian desde el inicio, porque una decisión rara vez tiene una sola consecuencia.</p></div>
+</section>
+
+<section id="proyectos">
+<h2>Proyectos</h2>
+<div class="work">
+<div><h3>Clínica boutique</h3><p>Salud. Espacio reservado para el render del proyecto.</p></div>
+<div><h3>Próximo proyecto</h3><p>Fotografía por incorporar.</p></div>
+<div><h3>Próximo proyecto</h3><p>Fotografía por incorporar.</p></div>
+</div>
+</section>
+
+<section class="dark">
+<h2>Cada proyecto exige una forma distinta de generar valor</h2>
+<details name="s" open><summary>Residencial</summary><p>Diseñamos para la forma en que se vive hoy, sin perder de vista cómo pueden cambiar tus necesidades mañana.</p></details>
+<details name="s"><summary>Salud</summary><p>Espacios que acompañan el cuidado: experiencia del paciente, privacidad, recorridos, operación y requerimientos técnicos en una misma lectura.</p></details>
+<details name="s"><summary>Corporativo</summary><p>El espacio como herramienta para la manera en que tu organización trabaja, colabora, se concentra y crece.</p></details>
+<details name="s"><summary>Comercial</summary><p>Que el espacio comunique el valor de tu negocio antes de que tengas que explicarlo.</p></details>
+<details name="s"><summary>Institucional</summary><p>Diseño para múltiples usuarios, con claridad de flujos, durabilidad y mantenimiento.</p></details>
+<details name="s"><summary>Urbanismo y territorio</summary><p>Entender el lugar, el paisaje y el clima antes de decidir cómo intervenirlo, según el alcance y la participación especializada.</p></details>
+</section>
+
+<section id="servicios">
+<h2>Te acompañamos en todo el proceso o en la etapa que necesites</h2>
+<div class="cols">
+<div><h3>Diseño arquitectónico</h3><p>A partir del usuario, el lugar y las condiciones de tu encargo.</p></div>
+<div><h3>Diseño de interiores</h3><p>Distribución, iluminación, materiales y mobiliario como parte de la arquitectura.</p></div>
+<div><h3>Remodelación e implementación</h3><p>Propuesta de diseño y condiciones reales para ejecutarla.</p></div>
+<div><h3>Gestión y coordinación</h3><p>Especialistas, proveedores, decisiones y supervisión de obra según lo contratado.</p></div>
+<div><h3>Presupuestos y costos de obra</h3><p>Metrados, partidas y costos para decidir con lectura económica.</p></div>
+</div>
+</section>
+
+<section class="dark">
+<h2>Quiénes integran la mirada</h2>
+<div class="cols">
+<div><h3>Gaby B. Del Castillo Mendieta</h3><p>Fundadora y Directora General. Dirección de Proyecto.</p></div>
+<div><h3>Roberto Medina Manrique</h3><p>Consultor Senior. Urbanismo, territorio y paisaje.</p></div>
+<div><h3>Evelin Guzmán Shiguetomi</h3><p>Consultora en bioclimática, confort y sostenibilidad.</p></div>
+<div><h3>Harumy Álvarez Castillo</h3><p>Especialista en ejecución y control.</p></div>
+</div>
+<p style="margin-top:2rem">La participación de cada especialista depende de la naturaleza y el alcance de cada proyecto.</p>
+</section>
+
+<section id="evolutivo" class="green two">
+<div><h2>DCM Evolutivo</h2><p>Nuestra línea de innovación: sistemas de mobiliario pensados para adaptarse a los cambios de las personas y del espacio. Está en desarrollo.</p></div>
+<div><h3>Lo que estamos preparando</h3><p>Un configurador espacial, pasaporte digital con código QR e inventario de componentes.</p>
+<h3 style="margin-top:2rem">DCM Circular</h3><p>Programa en desarrollo para prolongar la vida de los componentes mediante mantenimiento, reparación, reutilización y recuperación.</p></div>
+</section>
+
+<section id="blog">
+<h2>El criterio detrás del diseño</h2>
+<div class="cols">
+<div><h3>¿Por dónde empezar para construir o remodelar?</h3><p>Próximamente</p></div>
+<div><h3>Por qué una obra puede diferir del render</h3><p>Próximamente</p></div>
+<div><h3>Clima, diseño y un espacio incómodo</h3><p>Próximamente</p></div>
+</div>
+</section>
+
+<section id="contacto" class="two">
+<div><h2>Cuéntanos qué espacio tienes en mente</h2><p>No necesitas saber expresarlo en términos técnicos. También puedes llamarnos al <a href="tel:+51928755795">928 755 795</a>.</p></div>
+<div>
+<label for="n">Tu nombre</label><input id="n" autocomplete="name">
+<label for="t">Tipo de proyecto</label><select id="t"><option>Residencial</option><option>Salud</option><option>Corporativo</option><option>Comercial</option><option>Institucional</option><option>Urbanismo y territorio</option></select>
+<label for="m">Tu idea</label><textarea id="m" rows="4"></textarea>
+<a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/51928755795">Continuar en WhatsApp</a>
+</div>
+</section>
+</main>
+<footer class="dark">DCM Grupo Arquitectónico. DCM Design &amp; Construction.</footer>
+<script>
+const notes={e:'Entorno: estudiamos sol, viento, vegetación y orientación antes de definir la forma.',u:'Uso: observamos cómo se habita, se recorre y se trabaja en cada ambiente.',x:'Ejecución: contrastamos ejes, medidas y apoyos para anticipar la obra.'};
+const note=document.getElementById('note');note.textContent=notes.e;
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);
+  document.getElementById('l-'+b.dataset.l).classList.toggle('on',on);
+  note.textContent=on?notes[b.dataset.l]:'Activa las capas y súmalas: así se cruzan las decisiones.';
+});
+const wa=document.getElementById('wa');
+document.getElementById('contacto').addEventListener('input',()=>{
+  const v=id=>document.getElementById(id).value;
+  wa.href='https://wa.me/51928755795?text='+encodeURIComponent(`Hola DCM, soy ${v('n')}. Proyecto ${v('t')}. ${v('m')}`);
+});
+</script>
+</body>
+</html>
